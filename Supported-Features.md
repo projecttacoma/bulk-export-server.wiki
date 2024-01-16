@@ -1,1 +1,9 @@
-TODO: add details on supported features
+## Supported Export Parameters
+
+### `_type`
+
+### `_typeFilter`
+
+### `_outputFormat`
+
+### `patient`
