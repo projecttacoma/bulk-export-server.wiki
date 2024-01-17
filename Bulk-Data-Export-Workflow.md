@@ -4,19 +4,19 @@
 
 # Bulk Data Export Flow
 
-The server exposes an `/$export` endpoint.
+The server exposes an `/$export` endpoint. The following sections outline the workflow for bulk export on this server, assuming that the server is being run on `localhost:3001`.
 
 ## Kickoff
 
 **Request**
 
-`GET http://localhost:3000/$export`
+`GET http://localhost:3001/$export`
 
 **Response**
 
 ```
 Status: 202 Accepted
-Content-Location: 4_0_1/bulkstatus/<unique-id>
+Content-Location: http://localhost:3001/bulkstatus/<unique-id>
 ```
 
 When the kickoff request is accepted, a new job is added to the bulk data job processing queue.
@@ -27,7 +27,7 @@ To poll for the status of the export request, send a `GET` request to the `Conte
 
 **Request**
 
-`GET http://localhost:3000/bulkstatus/<unique-id>`
+`GET http://localhost:3001/bulkstatus/<unique-id>`
 
 **Response**
 
@@ -41,7 +41,7 @@ When the job is still in progress, the client will be told to retry after a cert
 
 **Request**
 
-`GET http://localhost:3000/bulkstatus/<unique-id>`
+`GET http://localhost:3001/bulkstatus/<unique-id>`
 
 **Response**
 
@@ -51,15 +51,15 @@ Status: 200 OK
 {
   "transactionTime": "<datetime of transaction>",
   "requiresAccessToken": false,
-  "outcome": [
+  "output": [
     {
-      "type": "OperationOutcome",
-      "url": "http://localhost:3000/<unique-id>/info_file_1.ndjson"
+      "type": "Encounter",
+      "url": "http://localhost:3001/<unique-id>/Encounter.ndjson"
     }
   ]
 }
 ```
 
-The resources will now be present in the server's MongoDB database. To view the OperationOutcome resources generated during the import:
+The resources will now be present in the server's MongoDB database. Note that the `output` array may contain multiple urls that contain the resource types that are exported. To view the exported ndjson, send a `GET` request to the url in the `output` array:
 
-`GET http://localhost:3000/<unique-id>/info_file_1.ndjson`
+`GET http://localhost:3001/<unique-id>/Encounter.ndjson`
