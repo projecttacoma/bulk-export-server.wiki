@@ -1,5 +1,5 @@
 # `src` Directory Structure
-The following sub-directories exist in under the `src` directory:
+The following sub-directories exist in the `src` directory:
 * `compartment-definition` - Contains copy of the patient compartment definition, which is used as a reference for allowable resource types. Used with `npm` script to compile all resource types that reference patients.
 * `resources` - Sets up BeeQueue export queue to establish new Redis Connectathon.
 * `scripts` - Contains database setup scripts and data upload scripts.
